@@ -41,7 +41,7 @@ function safeUrl(url, fallback = "https://browsertv.pages.dev") {
     return fallback;
 }
 
-/* Hero Advertisements */
+
 
 async function loadHeroAds() {
     const section = $("heroSection");
@@ -215,7 +215,7 @@ $("heroPrev").addEventListener("click", () => {
     restartHeroTimer();
 });
 
-/* Home Promotions */
+
 
 async function loadHomePromos() {
     const container = $("homePromos");
@@ -330,11 +330,102 @@ async function loadHomePromos() {
     }
 }
 
-/* Footer */
+
 
 $("copyrightYear").textContent = new Date().getFullYear();
 
-/* Initialize */
+
 
 loadHeroAds();
 loadHomePromos();
+
+// anti-adblock
+(function () {
+      const ERROR_HTML = `
+        <head>
+          <meta charset="UTF-8" />
+          <title>Ad Blocker Detected</title>
+          <style>
+            body {
+              font-family: system-ui, -apple-system, sans-serif;
+              display: grid;
+              place-items: center;
+              min-height: 100vh;
+              margin: 0;
+              background: #f6f7f9;
+              color: #1a1d21;
+              text-align: center;
+              padding: 1.5rem;
+            }
+            .box {
+              max-width: 420px;
+              background: #fff;
+              padding: 2rem;
+              border-radius: 10px;
+              box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+            }
+            button {
+              margin-top: 1rem;
+              padding: 0.6rem 1.2rem;
+              border: 0;
+              border-radius: 6px;
+              background: #1a1d21;
+              color: #fff;
+              cursor: pointer;
+            }
+          </style>
+        </head>
+        <body>
+          <div class="box">
+            <h1>Ad blocker detected</h1>
+            <p>Please turn off your ad blocker for this site and reload the page.</p>
+            <button onclick="location.reload()">Reload page</button>
+          </div>
+        </body>
+      `;
+
+      let replaced = false;
+      function showError() {
+        if (replaced) return;
+        alert("Please allow ads on this site.")
+        replaced = true;
+        document.documentElement.innerHTML = ERROR_HTML;
+      }
+
+      function checkBaitElement() {
+        const bait = document.createElement("div");
+        bait.className = "adsbox ad-banner ad-placement pub_300x250 text-ad";
+        bait.setAttribute("aria-hidden", "true");
+        bait.style.cssText =
+          "position:absolute;left:-9999px;top:-9999px;width:10px;height:10px;";
+        document.body.appendChild(bait);
+
+        const styles = window.getComputedStyle(bait);
+        const blocked =
+          bait.offsetHeight === 0 ||
+          bait.offsetParent === null ||
+          styles.display === "none" ||
+          styles.visibility === "hidden";
+
+        bait.remove();
+        return blocked;
+      }
+
+      async function checkAdRequest() {
+        try {
+          await fetch(
+            "https://googlesyndication.com",
+            { method: "HEAD", mode: "no-cors", cache: "no-store" }
+          );
+          return false;
+        } catch {
+          return true;
+        }
+      }
+
+      window.addEventListener("DOMContentLoaded", async () => {
+        if (checkBaitElement() || (await checkAdRequest())) {
+          showError();
+        }
+      });
+    })();
