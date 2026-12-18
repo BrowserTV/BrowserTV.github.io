@@ -1,0 +1,147 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#063d58">
+    <meta name="description" content="Good TV. Better TV. BrowserTV.">
+    <title>Good TV. Better TV. BrowserTV.</title>
+
+    <link rel="icon" href="https://browsertv.pages.dev/assets/logo.png">
+    <link rel="stylesheet" href="style.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700;900&display=swap" rel="stylesheet">
+
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,400,0,0" rel="stylesheet">
+</head>
+<body>
+
+    <header class="site-header">
+        <div class="header-inner">
+            <a href="/" class="brand">
+                <img src="https://browsertv.pages.dev/assets/logo.png" alt="BrowserTV">
+            </a>
+
+            <nav class="main-nav">
+                <a href="#home" class="active">
+                    <span class="material-symbols-rounded">home</span>
+                    Home
+                </a>
+                <a href="https://browsertv.pages.dev">
+                    <span class="material-symbols-rounded">live_tv</span>
+                    Watch TV
+                </a>
+            </nav>
+
+            <a href="https://browsertv.pages.dev" class="header-watch">
+                Watch Now
+                <span class="material-symbols-rounded">play_arrow</span>
+            </a>
+        </div>
+    </header>
+
+    <main id="home">
+
+        <section class="welcome-section">
+            <div class="welcome-inner">
+                <div>
+                    <div class="welcome-eyebrow">
+                        <span class="welcome-dot"></span>
+                        ENTERTAINMENT STARTS HERE
+                    </div>
+                    <h1>Good TV. Better TV. <span>BrowserTV.</span></h1>
+                    <p>Your entertainment destination. All your favorite television, right in your browser.</p>
+                    <a href="https://browsertv.pages.dev" class="watch-button">
+                        <span class="material-symbols-rounded">play_circle</span>
+                        Watch Now
+                    </a>
+                </div>
+                <div class="welcome-decoration">
+                    <span class="material-symbols-rounded">live_tv</span>
+                </div>
+            </div>
+        </section>
+
+        <section class="hero-section" id="heroSection" hidden>
+            <div class="section-heading">
+                <div>
+                    <span class="section-eyebrow">FEATURED</span>
+                    <h2>On BrowserTV</h2>
+                </div>
+                <div class="hero-controls">
+                    <button id="heroPrev" aria-label="Previous advertisement">
+                        <span class="material-symbols-rounded">chevron_left</span>
+                    </button>
+                    <button id="heroNext" aria-label="Next advertisement">
+                        <span class="material-symbols-rounded">chevron_right</span>
+                    </button>
+                </div>
+            </div>
+
+            <div class="hero-container">
+                <div id="heroAds" class="hero-ads"></div>
+                <div class="hero-pagination" id="heroPagination"></div>
+            </div>
+        </section>
+
+        <section class="promotions-section" id="promotions">
+            <div class="section-heading">
+                <div>
+                    <span class="section-eyebrow">NOT MUCH?</span>
+                    <h2>EXPLORE MORE</h2>
+                </div>
+                <a href="https://browsertv.pages.dev" class="section-more">
+                    Explore BrowserTV
+                    <span class="material-symbols-rounded">arrow_forward</span>
+                </a>
+            </div>
+
+            <ul class="home-promos" id="homePromos">
+                <li class="promo-loading">
+                    <span class="material-symbols-rounded">autorenew</span>
+                    Loading promotions...
+                </li>
+            </ul>
+        </section>
+
+        <section class="watch-banner">
+            <div class="watch-banner-icon">
+                <span class="material-symbols-rounded">connected_tv</span>
+            </div>
+            <div class="watch-banner-text">
+                <h2>Ready to watch?</h2>
+                <p>Discover your next favorite thing on BrowserTV.</p>
+            </div>
+            <a href="https://browsertv.pages.dev" class="watch-banner-button">
+                Watch Now
+                <span class="material-symbols-rounded">arrow_forward</span>
+            </a>
+        </section>
+
+    </main>
+
+    <footer class="site-footer">
+        <div class="footer-inner">
+            <a href="/" class="footer-brand">
+                <img src="https://browsertv.pages.dev/assets/logo.png" alt="BrowserTV">
+            </a>
+
+            <div class="footer-links">
+                <a href="#home">Home</a>
+                <a href="#promotions">Promotions</a>
+                <a href="https://browsertv.pages.dev">Watch TV</a>
+            </div>
+
+            <p>Good TV. Better TV. BrowserTV.</p>
+        </div>
+        <div class="footer-bottom">
+            &copy; <span id="copyrightYear"></span> BrowserTV. All rights reserved.
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
